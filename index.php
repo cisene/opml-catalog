@@ -210,72 +210,71 @@ $canonicalUrl = $currentView === 'detail'
 
 <div class="container">
 
-    <?php if ($currentView === 'detail'): ?>
-        <!-- DETAIL VIEW -->
-        <?php $subfolder = dirname($activeSlug); ?>
-        <div class="nav-bar">
-            <a href="<?= $appPath ?>/" class="back-link">← Back to OPML Directory</a>
-            <a href="<?= $appPath ?>/download/<?= htmlspecialchars($activeSlug) ?>/" class="download-btn">Download OPML File</a>
-        </div>
+  <?php if ($currentView === 'detail'): ?>
+  <!-- DETAIL VIEW -->
+  <?php $subfolder = dirname($activeSlug); ?>
+  <div class="nav-bar">
+    <a href="<?= $appPath ?>/" class="back-link">← Back to OPML Directory</a>
+    <a href="<?= $appPath ?>/download/<?= htmlspecialchars($activeSlug) ?>/" class="download-btn">Download OPML File</a>
+  </div>
 
-        <div class="main-card">
-            <?php if ($subfolder !== '.' && !empty($subfolder)): ?>
-                <div class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></div>
-            <?php endif; ?>
+  <div class="main-card">
+  <?php if ($subfolder !== '.' && !empty($subfolder)): ?>
+    <div class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></div>
+  <?php endif; ?>
 
-            <h1><?= htmlspecialchars($opmlTitle) ?></h1>
+    <h1><?= htmlspecialchars($opmlTitle) ?></h1>
 
-            <div class="opml-content">
-                <?php 
-                if (isset($xmlData->body)) {
-                    echo renderOpmlOutline($xmlData->body); 
-                }
-                ?>
-            </div>
-        </div>
+    <div class="opml-content">
+<?php 
+if (isset($xmlData->body)) {
+  echo renderOpmlOutline($xmlData->body); 
+}
+?>
+    </div>
+  </div>
 
-    <?php else: ?>
-        <!-- INDEX VIEW -->
-        <h1>OPML File Directory</h1>
+  <?php else: ?>
+  <!-- INDEX VIEW -->
+  <h1>OPML File Directory</h1>
 
-        <input type="text" id="searchInput" class="search-box" placeholder="Search OPML files, feeds, or folders..." onkeyup="filterFiles()">
+  <input type="text" id="searchInput" class="search-box" placeholder="Search OPML files, feeds, or folders..." onkeyup="filterFiles()">
 
-        <div class="main-card">
-            <?php if (empty($allFiles)): ?>
-                <div class="no-files">
-                    No <code>.opml</code> files found in <code>/data/opml/</code>.
-                </div>
-            <?php else: ?>
-                <ul class="file-list" id="fileList">
-                    <?php foreach ($allFiles as $filePath): ?>
-                        <?php
-                        if (!isValidOpmlFile($filePath, $baseDir)) continue;
+  <div class="main-card">
+  <?php if (empty($allFiles)): ?>
+    <div class="no-files">
+        No <code>.opml</code> files found in <code>/data/opml/</code>.
+    </div>
+  <?php else: ?>
+    <ul class="file-list" id="fileList">
+<?php
+        foreach ($allFiles as $filePath):
+          if (!isValidOpmlFile($filePath, $baseDir)) continue;
+            $slug = getCleanSlug($filePath, $baseDir);
+            $subfolder = dirname($slug);
+            $filename = basename($filePath);
 
-                        $slug = getCleanSlug($filePath, $baseDir);
-                        $subfolder = dirname($slug);
-                        $filename = basename($filePath);
+            $xml = @simplexml_load_file($filePath);
+            $displayTitle = ($xml && isset($xml->head->title)) ? (string)$xml->head->title : $filename;
+?>
+      <li class="file-item"><div class="file-info"><?php if ($subfolder !== '.' && !empty($subfolder)): ?><span class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></span><?php endif; ?>                                <a href="<?= $appPath ?>/view/<?= htmlspecialchars($slug) ?>/" class="file-link"><?= htmlspecialchars($displayTitle) ?></a></div> <a href="<?= $appPath ?>/download/<?= htmlspecialchars($slug) ?>/" class="download-btn">Download</a></li>
+<?php endforeach; ?>
+    </ul>
+  <?php endif; ?>
+  </div>
 
-                        $xml = @simplexml_load_file($filePath);
-                        $displayTitle = ($xml && isset($xml->head->title)) ? (string)$xml->head->title : $filename;
-                        ?>
-                    <li class="file-item"><div class="file-info"><?php if ($subfolder !== '.' && !empty($subfolder)): ?><span class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></span><?php endif; ?>                                <a href="<?= $appPath ?>/view/<?= htmlspecialchars($slug) ?>/" class="file-link"><?= htmlspecialchars($displayTitle) ?></a></div> <a href="<?= $appPath ?>/download/<?= htmlspecialchars($slug) ?>/" class="download-btn">Download</a></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-        </div>
+  <script>
+    function filterFiles() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const items = document.querySelectorAll('#fileList .file-item');
 
-        <script>
-            function filterFiles() {
-                const query = document.getElementById('searchInput').value.toLowerCase();
-                const items = document.querySelectorAll('#fileList .file-item');
-
-                items.forEach(item => {
-                    const text = item.innerText.toLowerCase();
-                    item.style.display = text.includes(query) ? 'flex' : 'none';
-                });
-            }
-        </script>
-    <?php endif; ?>
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+  </script>
+  <?php endif; ?>
 
 </div>
 
