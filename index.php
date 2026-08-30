@@ -125,86 +125,87 @@ $canonicalUrl = $currentView === 'detail'
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO Meta -->
-    <title><?= $currentView === 'detail' ? htmlspecialchars($opmlTitle) . ' | OPML Directory' : 'OPML Feed Directory & Outlines' ?></title>
-    <meta name="description" content="<?= htmlspecialchars($metaDesc) ?>">
-    <link rel="canonical" href="<?= $canonicalUrl ?>">
-    
-    <!-- OpenGraph -->
-    <meta property="og:title" content="<?= $currentView === 'detail' ? htmlspecialchars($opmlTitle) : 'OPML Feed Directory' ?>">
-    <meta property="og:description" content="<?= htmlspecialchars($metaDesc) ?>">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="<?= $canonicalUrl ?>">
+  <!-- SEO Meta -->
+  <title><?= $currentView === 'detail' ? htmlspecialchars($opmlTitle) . ' | OPML Directory' : 'OPML Feed Directory & Outlines' ?></title>
+  <meta name="description" content="<?= htmlspecialchars($metaDesc) ?>">
+  <link rel="canonical" href="<?= $canonicalUrl ?>">
 
-    <style>
-        :root {
-            --bg-color: #f4f6f8;
-            --card-bg: #ffffff;
-            --text-color: #212529;
-            --border-color: #e3e8ee;
-            --primary-color: #0066cc;
-            --rss-color: #e65c00;
-            --muted-color: #6c757d;
-        }
+  <!-- OpenGraph -->
+  <meta property="og:title" content="<?= $currentView === 'detail' ? htmlspecialchars($opmlTitle) : 'OPML Feed Directory' ?>">
+  <meta property="og:description" content="<?= htmlspecialchars($metaDesc) ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<?= $canonicalUrl ?>">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            margin: 0;
-            padding: 2rem 1rem;
-        }
+  <style>
+    :root {
+        --bg-color: #f4f6f8;
+        --card-bg: #ffffff;
+        --text-color: #212529;
+        --border-color: #e3e8ee;
+        --primary-color: #0066cc;
+        --rss-color: #e65c00;
+        --muted-color: #6c757d;
+    }
 
-        .container { max-width: 900px; margin: 0 auto; }
-        .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .back-link { text-decoration: none; color: var(--primary-color); font-weight: 600; }
-        .back-link:hover { text-decoration: underline; }
-        h1 { margin: 0 0 1rem 0; font-size: 1.8rem; color: #111; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        margin: 0;
+        padding: 2rem 1rem;
+    }
 
-        .search-box {
-            width: 100%; padding: 0.75rem 1rem; font-size: 1rem;
-            border: 1px solid var(--border-color); border-radius: 6px;
-            margin-bottom: 1.5rem; box-sizing: border-box;
-        }
+    .container { max-width: 900px; margin: 0 auto; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .back-link { text-decoration: none; color: var(--primary-color); font-weight: 600; }
+    .back-link:hover { text-decoration: underline; }
 
-        .main-card {
-            background: var(--card-bg); border-radius: 8px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.03); padding: 1.5rem;
-        }
+    h1 { margin: 0 0 1rem 0; font-size: 1.8rem; color: #111; }
 
-        .file-list { list-style: none; padding: 0; margin: 0; }
-        .file-item { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid var(--border-color); }
-        .file-item:last-child { border-bottom: none; }
-        .file-info { display: flex; flex-direction: column; }
-        .file-link { text-decoration: none; color: var(--primary-color); font-size: 1.1rem; font-weight: 600; }
-        .file-link:hover { text-decoration: underline; }
-        .folder-badge { font-size: 0.75rem; color: var(--muted-color); text-transform: uppercase; font-weight: bold; margin-bottom: 2px; }
+    .search-box {
+        width: 100%; padding: 0.75rem 1rem; font-size: 1rem;
+        border: 1px solid var(--border-color); border-radius: 6px;
+        margin-bottom: 1.5rem; box-sizing: border-box;
+    }
 
-        .download-btn {
-            background-color: var(--primary-color); color: #fff; text-decoration: none;
-            padding: 0.4rem 0.86rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600;
-        }
-        .download-btn:hover { opacity: 0.85; }
+    .main-card {
+        background: var(--card-bg); border-radius: 8px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.03); padding: 1.5rem;
+    }
 
-        ul { list-style-type: none; padding-left: 1.25rem; margin: 0.5rem 0; }
-        .opml-content > ul { padding-left: 0; }
-        li.outline-node { margin: 0.4rem 0; }
-        .node-title { font-weight: 600; }
-        .site-link { color: var(--primary-color); text-decoration: none; }
-        .site-link:hover { text-decoration: underline; }
-        .rss-link {
-            color: var(--rss-color); text-decoration: none; font-size: 0.75rem;
-            font-weight: bold; border: 1px solid var(--rss-color);
-            padding: 1px 5px; border-radius: 3px; margin-left: 5px; text-transform: uppercase;
-        }
-        .rss-link:hover { background-color: var(--rss-color); color: #fff; }
-        .no-files { text-align: center; padding: 2rem; color: var(--muted-color); }
-    </style>
+    .file-list { list-style: none; padding: 0; margin: 0; }
+    .file-item { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid var(--border-color); }
+    .file-item:last-child { border-bottom: none; }
+    .file-info { display: flex; flex-direction: column; }
+    .file-link { text-decoration: none; color: var(--primary-color); font-size: 1.1rem; font-weight: 600; }
+    .file-link:hover { text-decoration: underline; }
+    .folder-badge { font-size: 0.75rem; color: var(--muted-color); text-transform: uppercase; font-weight: bold; margin-bottom: 2px; }
+
+    .download-btn {
+        background-color: var(--primary-color); color: #fff; text-decoration: none;
+        padding: 0.4rem 0.86rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600;
+    }
+    .download-btn:hover { opacity: 0.85; }
+
+    ul { list-style-type: none; padding-left: 1.25rem; margin: 0.5rem 0; }
+    .opml-content > ul { padding-left: 0; }
+    li.outline-node { margin: 0.4rem 0; }
+    .node-title { font-weight: 600; }
+    .site-link { color: var(--primary-color); text-decoration: none; }
+    .site-link:hover { text-decoration: underline; }
+    .rss-link {
+        color: var(--rss-color); text-decoration: none; font-size: 0.75rem;
+        font-weight: bold; border: 1px solid var(--rss-color);
+        padding: 1px 5px; border-radius: 3px; margin-left: 5px; text-transform: uppercase;
+    }
+    .rss-link:hover { background-color: var(--rss-color); color: #fff; }
+    .no-files { text-align: center; padding: 2rem; color: var(--muted-color); }
+  </style>
 </head>
 <body>
 
@@ -249,15 +250,24 @@ if (isset($xmlData->body)) {
     <ul class="file-list" id="fileList">
 <?php
         foreach ($allFiles as $filePath):
-          if (!isValidOpmlFile($filePath, $baseDir)) continue;
-            $slug = getCleanSlug($filePath, $baseDir);
-            $subfolder = dirname($slug);
-            $filename = basename($filePath);
+          echo("<!-- $filePath -->\n");
+          if (!isValidOpmlFile($filePath, $baseDir)) {
+            continue;
+          }
 
-            $xml = @simplexml_load_file($filePath);
-            $displayTitle = ($xml && isset($xml->head->title)) ? (string)$xml->head->title : $filename;
+          /* Skip our mega-collection OPML */
+          if (str_contains($filePath, 'all-b19.opml')) {
+            continue;
+          }
+
+          $slug = getCleanSlug($filePath, $baseDir);
+          $subfolder = dirname($slug);
+          $filename = basename($filePath);
+
+          $xml = @simplexml_load_file($filePath);
+          $displayTitle = ($xml && isset($xml->head->title)) ? (string)$xml->head->title : $filename;
 ?>
-      <li class="file-item"><div class="file-info"><?php if ($subfolder !== '.' && !empty($subfolder)): ?><span class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></span><?php endif; ?>                                <a href="<?= $appPath ?>/view/<?= htmlspecialchars($slug) ?>/" class="file-link"><?= htmlspecialchars($displayTitle) ?></a></div> <a href="<?= $appPath ?>/download/<?= htmlspecialchars($slug) ?>/" class="download-btn">Download</a></li>
+      <li class="file-item"><div class="file-info"><?php if ($subfolder !== '.' && !empty($subfolder)): ?><span class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></span><?php endif; ?> <a href="<?= $appPath ?>/view/<?= htmlspecialchars($slug) ?>/" class="file-link"><?= htmlspecialchars($displayTitle) ?></a></div> <a href="<?= $appPath ?>/download/<?= htmlspecialchars($slug) ?>/" class="download-btn">Download</a></li>
 <?php endforeach; ?>
     </ul>
   <?php endif; ?>
