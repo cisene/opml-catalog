@@ -258,17 +258,7 @@ $canonicalUrl = $currentView === 'detail'
                         $xml = @simplexml_load_file($filePath);
                         $displayTitle = ($xml && isset($xml->head->title)) ? (string)$xml->head->title : $filename;
                         ?>
-                        <li class="file-item">
-                            <div class="file-info">
-                                <?php if ($subfolder !== '.' && !empty($subfolder)): ?>
-                                    <span class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></span>
-                                <?php endif; ?>
-                                <a href="<?= $appPath ?>/view/<?= htmlspecialchars($slug) ?>/" class="file-link">
-                                    <?= htmlspecialchars($displayTitle) ?>
-                                </a>
-                            </div>
-                            <a href="<?= $appPath ?>/download/<?= htmlspecialchars($slug) ?>/" class="download-btn">Download</a>
-                        </li>
+                    <li class="file-item"><div class="file-info"><?php if ($subfolder !== '.' && !empty($subfolder)): ?><span class="folder-badge">📂 <?= htmlspecialchars(str_replace('\\', '/', $subfolder)) ?></span><?php endif; ?>                                <a href="<?= $appPath ?>/view/<?= htmlspecialchars($slug) ?>/" class="file-link"><?= htmlspecialchars($displayTitle) ?></a></div> <a href="<?= $appPath ?>/download/<?= htmlspecialchars($slug) ?>/" class="download-btn">Download</a></li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
