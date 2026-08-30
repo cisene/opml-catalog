@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /opml-catalog/
+
+# 1. Trailing slash normalization for view directory paths
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !(.*)/$
+RewriteRule ^view/(.*)$ /opml-catalog/view/$1/ [L,R=301]
+
+# 2. Rewrite /opml-catalog/view/path/to/file/ -> /opml-catalog/index.php?file=path/to/file
+RewriteRule ^view/(.+)/$ index.php?file=$1 [QSA,L]
+
+# 3. Rewrite /opml-catalog/download/path/to/file/ -> /opml-catalog/index.php?download=path/to/file
+RewriteRule ^download/(.+)/$ index.php?download=$1 [QSA,L]
